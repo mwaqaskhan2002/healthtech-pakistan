@@ -52,7 +52,15 @@
 }
 
 /* ====================Main Navbar===========================*/
-/* ====================Main Navbar===========================*/
+html {
+  scroll-behavior: smooth;
+}
+
+#apply-form {
+  scroll-margin-top: 100px; /* navbar ki height se thora zyada */
+}
+
+
 .main-navbar {
   top: 0;
   z-index: 1050;
@@ -129,6 +137,7 @@
   background-color: #041e43 !important;
   color: #ffffff !important;
 }
+
 
 /* .offcanvas .offcanvas-header,
 .offcanvas .offcanvas-body {

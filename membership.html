@@ -93,7 +93,7 @@
                     <!-- Join Community Button -->
                     <div class="join-community-btn ms-lg-3 mt-3 mt-lg-0">
                         <button type="button" class="btn btn-join-community rounded-pill p-0">
-                            <a href="#" class="d-block inter-600 text-decoration-none px-4 py-2">
+                            <a href="#apply-form" class="d-block inter-600 text-decoration-none px-4 py-2">
                                 Join Community
                             </a>
                         </button>
@@ -356,7 +356,7 @@
 
                             <!-- Action Button -->
                             <div>
-                                <a href="#" class="btn w-100 plus-jakarta-sans-600 border-0 tier-btn-light"
+                                <a href="#apply-form" data-tier="pmdc-check" class="btn w-100 plus-jakarta-sans-600 border-0 tier-btn-light"
                                     style="background-color: rgba(236, 238, 240, 1); color: rgba(25, 28, 30, 1); border-radius: 9999px; padding: 10px 16px ; font-size: 12px; transition: all 0.3s ease;">
                                     Apply via PMDC Check
                                 </a>
@@ -397,7 +397,7 @@
                                     <div class="d-flex align-items-baseline gap-1 mb-1">
                                         <h2 class="plus-jakarta-sans-800 mb-0"
                                             style="font-size: 34px; color: rgba(25, 28, 30, 1);">
-                                            PKR 3,500
+                                            Free
                                         </h2>
                                         <span class="plus-jakarta-sans-700"
                                             style="font-size: 12px; color: rgba(69, 70, 77, 1);">/ year</span>
@@ -450,7 +450,7 @@
 
                             <!-- Action Button -->
                             <div>
-                                <a href="#" class="btn w-100 plus-jakarta-sans-600 border-0 tier-btn-light"
+                                <a href="#apply-form" data-tier="tech-builder" class="btn w-100 plus-jakarta-sans-600 border-0 tier-btn-light"
                                     style="background-color: rgba(236, 238, 240, 1); color: rgba(25, 28, 30, 1); border-radius: 9999px; padding: 10px 16px ; font-size: 12px; transition: all 0.3s ease;">
                                     Join as Tech Builder
                                 </a>
@@ -496,7 +496,7 @@
                                 <div class="mb-4 pb-3 border-bottom border-secondary">
                                     <div class="d-flex align-items-baseline gap-1 mb-1">
                                         <h2 class="plus-jakarta-sans-800 mb-0 text-white" style="font-size: 33px;">
-                                            PKR 12,000
+                                            Free
                                         </h2>
                                         <span class="plus-jakarta-sans-700"
                                             style="font-size: 11px; color:rgba(123, 131, 160, 1);">/ year</span>
@@ -549,7 +549,7 @@
 
                             <!-- Action Button -->
                             <div>
-                                <a href="#" class="btn w-100 py-2 plus-jakarta-sans-700 border-0 tier-btn-green"
+                                <a href="#apply-form" data-tier="startup" class="btn w-100 py-2 plus-jakarta-sans-700 border-0 tier-btn-green"
                                     style="background-color: rgba(0, 108, 73, 1); color: #ffffff; border-radius: 9999px; font-size: 12px; letter-spacing: 0.24px; transition: all 0.3s ease; box-shadow: 0 2px 4px -2px rgba(0, 0, 0, 0.1), 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
                                     Register Your Startup
                                 </a>
@@ -589,7 +589,7 @@
                                 <div class="mb-4 pb-3 border-bottom">
                                     <h2 class="plus-jakarta-sans-800 mb-1"
                                         style="font-size: 32px; color: rgba(25, 28, 30, 1);">
-                                        Custom
+                                        Free
                                     </h2>
                                     <p class="plus-jakarta-sans-700 mb-0"
                                         style="font-size: 12px; color: rgba(69, 70, 77, 1);">
@@ -639,7 +639,7 @@
 
                             <!-- Action Button -->
                             <div>
-                                <a href="#" class="btn w-100 plus-jakarta-sans-600 border-0 tier-btn-light"
+                                <a href="#apply-form" data-tier="inquire-institutional" class="btn w-100 plus-jakarta-sans-600 border-0 tier-btn-light"
                                     style="background-color: rgba(236, 238, 240, 1); color: rgba(25, 28, 30, 1); border-radius: 9999px; padding: 10px 16px ; font-size: 12px; transition: all 0.3s ease;">
                                     Inquire Institutional
                                 </a>
@@ -1146,7 +1146,7 @@
             <div class="container py-4">
         
                 <!-- Main Form Container Box -->
-                <div class="p-4 p-md-5 bg-white  onboarding-box" data-aos="fade-up">
+                <div id="apply-form" class="p-4 p-md-5 bg-white  onboarding-box" data-aos="fade-up">
                     <div class="row g-4 g-lg-5 align-items-center">
         
                         <!-- Left Column: Content & Benefits -->
@@ -1218,11 +1218,22 @@
                             <div class="p-4 p-md-4 onboarding-form-card">
                                 <form>
                                     <div class="row g-3">
-        
+
+                                        <div class="col-12">
+                                            <label for="applyAs" class="form-label plus-jakarta-sans-700 onboarding-label">APPLY AS <span class="text-danger">*</span></label>
+                                            <select id="applyAs" name="tier" class="form-select inter-400 onboarding-input" required>
+                                                <option value="" selected>Select an option</option>
+                                                <option value="pmdc-check">Apply via PMDC Check</option>
+                                                <option value="tech-builder">Join as Tech Builder</option>
+                                                <option value="startup">Register Your Startup</option>
+                                                <option value="inquire-institutional">Inquire Institutional</option>
+                                            </select>                                  
+                                        </div>
+
                                         <!-- Field 1: Full Legal Name -->
                                         <div class="col-md-6">
                                             <label class="form-label plus-jakarta-sans-700 onboarding-label">FULL LEGAL NAME
-                                                *</label>
+                                                <span class="text-danger">*</span></label>
                                             <input type="text" class="form-control inter-400 onboarding-input"
                                                 placeholder="Dr. Sarah Mansoor" required>
                                         </div>
@@ -1230,7 +1241,7 @@
                                         <!-- Field 2: Email Address -->
                                         <div class="col-md-6">
                                             <label class="form-label plus-jakarta-sans-700 onboarding-label">EMAIL ADDRESS
-                                                *</label>
+                                                <span class="text-danger">*</span></label>
                                             <input type="email" class="form-control inter-400 onboarding-input"
                                                 placeholder="sarah@hospital.edu.pk" required>
                                         </div>
@@ -1238,19 +1249,19 @@
                                         <!-- Field 3: Desired Membership Tier -->
                                         <div class="col-md-6">
                                             <label class="form-label plus-jakarta-sans-700 onboarding-label">DESIRED MEMBERSHIP
-                                                TIER *</label>
+                                                TIER <span class="text-danger">*</span></label>
                                             <select class="form-select inter-400 onboarding-input" required>
                                                 <option selected>Clinician & Medical Resident (Free)</option>
-                                                <option>Innovator & Tech Builder (PKR 3,500/yr)</option>
-                                                <option>HealthTech Startup & Founder (PKR 12,000/yr)</option>
-                                                <option>Institutional & Hospital Partner (Custom)</option>
+                                                <option>Innovator & Tech Builder (Free)</option>
+                                                <option>HealthTech Startup & Founder (Free)</option>
+                                                <option>Institutional & Hospital Partner (Free)</option>
                                             </select>
                                         </div>
         
                                         <!-- Field 4: Preferred Regional Chapter -->
                                         <div class="col-md-6">
                                             <label class="form-label plus-jakarta-sans-700 onboarding-label">PREFERRED REGIONAL
-                                                CHAPTER *</label>
+                                                CHAPTER <span class="text-danger">*</span></label>
                                             <select class="form-select inter-400 onboarding-input" required>
                                                 <option selected>Karachi Hub (Sindh)</option>
                                                 <option>Lahore Hub (Punjab)</option>
@@ -1270,7 +1281,7 @@
                                         <!-- Field 6: Hospital / Startup Affiliation -->
                                         <div class="col-md-6">
                                             <label class="form-label plus-jakarta-sans-700 onboarding-label">HOSPITAL, STARTUP
-                                                OR AFFILIATION *</label>
+                                                OR AFFILIATION <span class="text-danger">*</span></label>
                                             <input type="text" class="form-control inter-400 onboarding-input"
                                                 placeholder="Aga Khan Univ / Shaukat Khanum / Self" required>
                                         </div>

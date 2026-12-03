@@ -1,3 +1,29 @@
+// Offcanvas (mobile menu) anchor links: menu band hone ke BAAD scroll karo
+// (menu khula ho to Bootstrap body scroll lock rakhta hai, is liye scroll fail ho sakta hai)
+document.querySelectorAll('.offcanvas a[href^="#"]').forEach((link) => {
+  link.addEventListener("click", (e) => {
+    const href = link.getAttribute("href");
+    if (!window.bootstrap || !href || href.length < 2) return;
+
+    const offcanvasEl = link.closest(".offcanvas");
+    const instance = bootstrap.Offcanvas.getInstance(offcanvasEl);
+    const target = document.querySelector(href);
+
+    if (!instance || !target || !offcanvasEl.classList.contains("show")) return;
+
+    e.preventDefault();
+    offcanvasEl.addEventListener(
+      "hidden.bs.offcanvas",
+      () => {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        history.replaceState(null, "", href);
+      },
+      { once: true },
+    );
+    instance.hide();
+  });
+});
+
 // About Page Stat Cards Counter
 
 // document.addEventListener("DOMContentLoaded", () => {
@@ -75,8 +101,6 @@ document.addEventListener("DOMContentLoaded", () => {
     progressObserver.observe(bar);
   });
 });
-
-
 
 // Leadership & Executive Filter JS (Clean & Race-Free)
 document.addEventListener("DOMContentLoaded", function () {
@@ -183,8 +207,6 @@ document.addEventListener("DOMContentLoaded", function () {
   applyLeadershipFilter(initialFilter, false);
 });
 
-
-
 // Tier Cards Filter JS
 document.addEventListener("DOMContentLoaded", function () {
   const filterButtons = document.querySelectorAll(".tier-tab-btn");
@@ -220,7 +242,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 });
-
 
 // Event Pages Javascript
 // Active Pill Toggle JS (Events Page)
@@ -266,4 +287,40 @@ quarterBtns.forEach((btn) => {
       col.classList.toggle("d-none", !match);
     });
   });
+});
+
+// Membership tier buttons -> form "Apply as" dropdown auto-select
+// Navbar ke "Join Community" button par data-tier nahi hai, is liye woh dropdown ko touch nahi karta.
+document.addEventListener("DOMContentLoaded", () => {
+  const applyAs = document.getElementById("applyAs");
+  if (!applyAs) return;
+
+  function selectTier(tier) {
+    const exists = Array.from(applyAs.options).some((o) => o.value === tier);
+    if (!tier || !exists) return false;
+    applyAs.value = tier;
+    applyAs.dispatchEvent(new Event("change", { bubbles: true }));
+    return true;
+  }
+
+  function highlightApplyAs() {
+    applyAs.style.transition = "box-shadow 0.25s ease";
+    applyAs.style.boxShadow = "0 0 0 3px rgba(0, 108, 73, 1)";
+    setTimeout(() => (applyAs.style.boxShadow = ""), 1400);
+  }
+
+  // Same page: tier button click (scroll #apply-form href + CSS smooth scroll khud karta hai)
+  document.querySelectorAll("[data-tier]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (selectTier(btn.dataset.tier)) {
+        setTimeout(highlightApplyAs, 600); // scroll ke baad ring dikhe
+      }
+    });
+  });
+
+  // Doosre page se aaye to: membership.html?tier=startup#apply-form
+  const tierFromUrl = new URLSearchParams(window.location.search).get("tier");
+  if (selectTier(tierFromUrl)) {
+    setTimeout(highlightApplyAs, 800);
+  }
 });
