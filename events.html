@@ -1469,11 +1469,12 @@
         crossorigin="anonymous"></script>
     <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
     <script>
-        AOS.init({
-            once: true, // Yeh ensure karega ke animation sirf ek hi baar chale
-            duration: 800,
-        }
-        );
+         AOS.init({
+                once: true,
+                duration: 800,
+            });
+
+            window.addEventListener("load", () => AOS.refresh());
     </script>
 </body>
 

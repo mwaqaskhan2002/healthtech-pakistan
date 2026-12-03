@@ -76,13 +76,11 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-// About Page Progress Bar JS
 
 
-
-// About Page Progress Bar JS
 // Leadership & Executive Filter JS (Clean & Race-Free)
 document.addEventListener("DOMContentLoaded", function () {
+  // 1. Elements
   const leadershipSection = document.querySelector(
     ".leadership-and-executive-section",
   );
@@ -90,13 +88,21 @@ document.addEventListener("DOMContentLoaded", function () {
   const filterButtons = document.querySelectorAll(
     ".custom-leadership-pills .nav-link",
   );
-  const leaderItems = document.querySelectorAll(
-    "#leadershipGrid .leader-item",
-  );
+  const leaderItems = document.querySelectorAll("#leadershipGrid .leader-item");
 
   if (!filterButtons.length || !leaderItems.length) return;
+  //2. refreshAOS function
+  let aosRefreshTimer = null;
 
-  function applyLeadershipFilter(targetCategory) {
+  function refreshAOS(delay) {
+    clearTimeout(aosRefreshTimer);
+    aosRefreshTimer = setTimeout(() => {
+      if (window.AOS) AOS.refresh();
+    }, delay);
+  }
+
+  // 3. applyLeadershipFilter
+  function applyLeadershipFilter(targetCategory, animate = true) {
     if (leadershipSection) {
       leadershipSection.setAttribute("data-active-filter", targetCategory);
     }
@@ -139,15 +145,18 @@ document.addEventListener("DOMContentLoaded", function () {
           item.style.opacity = "1";
           item.style.transform = "scale(1)";
         }, 20);
-      } else {
+      } else if (animate) {
         item.style.transition = "opacity 0.15s ease, transform 0.15s ease";
         item.style.opacity = "0";
         item.style.transform = "scale(0.96)";
         item._hideTimer = setTimeout(() => {
           item.style.display = "none";
         }, 160);
+      } else {
+        item.style.display = "none";
       }
     });
+    refreshAOS(animate ? 220 : 0);
   }
 
   filterButtons.forEach((button) => {
@@ -171,7 +180,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const initialFilter = activeBtn
     ? activeBtn.getAttribute("data-filter")
     : "founders";
-  applyLeadershipFilter(initialFilter);
+  applyLeadershipFilter(initialFilter, false);
 });
 
 

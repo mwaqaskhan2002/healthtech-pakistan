@@ -78,7 +78,7 @@
                         <li class="nav-item px-2 mb-2 mb-lg-0">
                             <a class="nav-link inter-500" href="membership.html">Membership</a>
                         </li>
-                        <li class="nav-item px-2 mb-2 mb-lg-0">
+                        <!-- <li class="nav-item px-2 mb-2 mb-lg-0">
                             <a class="nav-link inter-500" href="events.html">Events</a>
                         </li>
                         <li class="nav-item px-2 mb-2 mb-lg-0">
@@ -86,7 +86,7 @@
                         </li>
                         <li class="nav-item px-2 mb-2 mb-lg-0">
                             <a class="nav-link inter-500" href="#">Forum</a>
-                        </li>
+                        </li> -->
                     </ul>
 
                     <!-- Join Community Button -->
@@ -526,7 +526,7 @@
         
                     <!-- Header Row -->
                     <div class="row align-items-end mb-3">
-                        <div class="col-lg-7" data-aos="fade-right" data-aos-delay="100">
+                        <div class="col-lg-7" data-aos="fade-right" data-aos-delay="20">
                             <span class="d-inline-block plus-jakarta-sans-700 text-uppercase mb-2"
                                 style="color: rgba(0, 108, 73, 1); font-size: 11px; letter-spacing: 0.05em;">
                                 Active Operations
@@ -535,7 +535,7 @@
                                 Working Committee Chairs
                             </h2>
                         </div>
-                        <div class="col-lg-5 mt-3 mt-lg-0" data-aos="fade-up" data-aos-delay="200">
+                        <div class="col-lg-5 mt-3 mt-lg-0" data-aos="fade-up" data-aos-delay="20">
                             <p class="inter-400 text-muted mb-0" style="font-size: 13px; line-height: 1.6;">
                                 Quarterly working cohorts generating national standards, sandbox protocols, and clinician
                                 mentorship circles.
@@ -844,11 +844,12 @@
         crossorigin="anonymous"></script>
     <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
     <script>
-        AOS.init({
-            once: true, // Yeh ensure karega ke animation sirf ek hi baar chale
-            duration: 800,
-        }
-        );
+         AOS.init({
+                once: true,
+                duration: 800,
+            });
+
+            window.addEventListener("load", () => AOS.refresh());
     </script>
 </body>
 
