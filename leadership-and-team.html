@@ -134,10 +134,9 @@
                 </p>
 
                 <!-- Stats Grid Row -->
-                <div class="row row-cols-2 row-cols-lg-4 g-lg-2 g-3 justify-content-center stats-row mx-auto"
+                <!-- <div class="row row-cols-2 row-cols-lg-4 g-lg-2 g-3 justify-content-center stats-row mx-auto"
                     style="max-width: 900px;">
 
-                    <!-- Stat 1: 24+ Hospital Partners -->
                     <div class="col">
                         <div
                             class="stat-pill-card py-sm-3 p-2 px-sm-4 d-flex flex-column align-items-center justify-content-center">
@@ -149,7 +148,6 @@
                         </div>
                     </div>
 
-                    <!-- Stat 2: 12 Specialty Councils -->
                     <div class="col">
                         <div
                             class="stat-pill-card py-sm-3 p-2 px-sm-4 d-flex flex-column align-items-center justify-content-center">
@@ -161,7 +159,6 @@
                         </div>
                     </div>
 
-                    <!-- Stat 3: 4 Provincial Hubs -->
                     <div class="col">
                         <div
                             class="stat-pill-card py-sm-3 p-2 px-sm-4 d-flex flex-column align-items-center justify-content-center">
@@ -173,7 +170,6 @@
                         </div>
                     </div>
 
-                    <!-- Stat 4: 100% Clinical Verified -->
                     <div class="col">
                         <div
                             class="stat-pill-card py-sm-3 p-2 px-sm-4 d-flex flex-column align-items-center justify-content-center">
@@ -185,13 +181,13 @@
                         </div>
                     </div>
 
-                </div>
+                </div> -->
 
             </div>
         </section>
 
         <!-- Leadership & Executive Section -->
-        <section class="leadership-and-executive-section py-5 position-relative overflow-hidden">
+        <section class="leadership-and-executive-section py-5 position-relative overflow-hidden" data-active-filter="founders">
 
             <div class="leadership-glow-wrapper py-2">
                 <div class="leadership-right-glow"></div>
@@ -204,32 +200,28 @@
                 <ul class="nav justify-content-center flex-wrap gap-2 mb-5 custom-leadership-pills" id="leadershipTabs"
                     role="tablist">
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link active px-4 py-2 rounded-pill inter-600" data-filter="all"
-                            type="button">All
-                            Leaders</button>
+                        <button class="nav-link active px-4 py-2 rounded-pill inter-600" data-filter="founders"
+                            type="button">Founders</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link px-4 py-2 rounded-pill inter-600" data-filter="executive"
+                        <button class="nav-link px-4 py-2 rounded-pill inter-600" data-filter="coordinators"
+                            type="button">Coordinators</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link px-4 py-2 rounded-pill inter-600" data-filter="executive_members"
                             type="button">Executive
-                            Board</button>
+                            Members</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link px-4 py-2 rounded-pill inter-600" data-filter="clinical"
-                            type="button">Clinical Advisory
-                            Council</button>
+                        <button class="nav-link px-4 py-2 rounded-pill inter-600" data-filter="all_members"
+                            type="button">All Members</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link px-4 py-2 rounded-pill inter-600" data-filter="technology"
-                            type="button">Technology & AI
-                            Council</button>
+                        <button class="nav-link px-4 py-2 rounded-pill inter-600" data-filter="partners"
+                            type="button">Partners</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link px-4 py-2 rounded-pill inter-600" data-filter="policy"
-                            type="button">Policy & Regulatory
-                            Leads</button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link px-4 py-2 rounded-pill inter-600" data-filter="committees"
+                        <button class="nav-link px-4 py-2 rounded-pill inter-600" data-filter="working_committees"
                             type="button">Working
                             Committees</button>
                     </li>
@@ -251,68 +243,95 @@
 
                 <!-- Leadership Cards Grid (2 Columns) -->
                 <div class="row row-cols-1 row-cols-lg-2 g-4" id="leadershipGrid">
-
-                    <!-- Leader Card 1: Dr. Tariq Mahmood -->
-                    <div class="col leader-item" data-category="executive clinical policy committees">
-                        <div class="p-4 h-100 leader-card d-flex flex-column justify-content-between">
-                            <div>
-                                <!-- Top Content: Stacked on mobile, Side-by-side from SM breakpoint onwards -->
-                                <div
-                                    class="d-flex flex-column flex-sm-row align-items-center align-items-sm-start gap-3 mb-3 text-center text-sm-start">
-                                
-                                    <!-- Avatar with Verified Badge -->
-                                    <div class="leader-card-image position-relative flex-shrink-0">
-                                        <img src="images/dr-tariq-masood.jpg" alt="Dr. Tariq Mahmood" class="object-fit-cover shadow-sm"
-                                            style="width: 85px; height: 85px;">
-                                        <span
-                                            class="position-absolute rounded-circle d-flex align-items-center justify-content-center leader-verified-badge">
-                                            <span class="material-symbols-outlined">verified</span>
-                                        </span>
-                                    </div>
-                                
-                                    <!-- Titles & Name -->
-                                    <div class="flex-grow-1">
-                                        <span class="badge px-2.5 py-1 rounded-pill inter-600 mb-1"
-                                            style="background-color: #e2f4ea; color: #00873d; font-size: 11px;">Founder & President</span>
-                                        <h3 class="plus-jakarta-sans-600 mb-1 text-dark leader-name">Dr. Tariq Mahmood</h3>
-                                        <p class="plus-jakarta-sans-600 small mb-1 leader-role" style="color: rgba(24, 138, 206, 1)">Consultant
-                                            Radiologist & Health Informatician</p>
-                                
-                                        <!-- Organization inside header block -->
-                                        <p
-                                            class="small text-muted inter-400 mb-0 d-flex align-items-center justify-content-center justify-content-sm-start gap-1.5 leader-org-info">
-                                            <span class="material-symbols-outlined strategic-icon" style="font-size: 16px;">
-                                                apartment
+                    <div class="col col-12 leader-item founder-full-col" data-category="founders">
+                        <div class="d-flex flex-column gap-3">
+                            <!-- Profile Card (Unchanged Design) -->
+                            <div class="p-4 leader-card d-flex flex-column justify-content-between">
+                                <div>
+                                    <div
+                                        class="d-flex flex-column flex-sm-row align-items-center align-items-sm-start gap-3 mb-3 text-center text-sm-start">
+                                        <!-- Avatar with Verified Badge -->
+                                        <div class="leader-card-image position-relative flex-shrink-0">
+                                            <img src="images/dr-tariq-masood.jpg" alt="Dr. Tariq Mahmood" class="object-fit-cover shadow-sm"
+                                                style="width: 85px; height: 85px;">
+                                            <span
+                                                class="position-absolute rounded-circle d-flex align-items-center justify-content-center leader-verified-badge">
+                                                <span class="material-symbols-outlined">verified</span>
                                             </span>
-                                            Ex-Aga Khan University Hospital • Karachi
+                                        </div>
+                    
+                                        <!-- Titles & Name -->
+                                        <div class="flex-grow-1">
+                                            <span class="badge px-2.5 py-1 rounded-pill inter-600 mb-1"
+                                                style="background-color: #e2f4ea; color: #00873d; font-size: 11px;">Founder
+                                                &amp; President</span>
+                                            <h3 class="plus-jakarta-sans-600 mb-1 text-dark leader-name">Dr. Tariq Mahmood</h3>
+                                            <p class="plus-jakarta-sans-600 small mb-1 leader-role" style="color: rgba(24, 138, 206, 1)">
+                                                Consultant Radiologist &amp; Health
+                                                Informatician</p>
+                                            <p
+                                                class="small text-muted inter-400 mb-0 d-flex align-items-center justify-content-center justify-content-sm-start gap-1.5 leader-org-info">
+                                                <span class="material-symbols-outlined strategic-icon"
+                                                    style="font-size: 16px;">apartment</span>
+                                                Ex-Aga Khan University Hospital • Karachi
+                                            </p>
+                                        </div>
+                                    </div>
+                    
+                                    <!-- Bio Description -->
+                                    <p class="inter-400 small text-sm-start text-center mb-4 leader-bio-text">
+                                        Pioneered Pakistan’s first decentralized teleradiology reading network connecting over
+                                        40 rural district headquarters. Former chair of digital imaging standardization
+                                        protocols under the national accreditation commission.
+                                    </p>
+                                </div>
+                    
+                                <div class="d-flex align-items-center justify-content-between pt-3">
+                                    <div class="d-flex gap-2">
+                                        <span class="leader-tag-badge plus-jakarta-sans-700">Teleradiology</span>
+                                        <span class="leader-tag-badge plus-jakarta-sans-700">HL7 FHIR</span>
+                                    </div>
+                                    <button type="button"
+                                        class="btn btn-light rounded-circle d-flex align-items-center justify-content-center text-secondary share-btn shadow-sm"
+                                        style="width: 38px; height: 38px;">
+                                        <i class="fa-solid fa-share-nodes fs-6"></i>
+                                    </button>
+                                </div>
+                            </div>
+                    
+                            <!-- Vision & Mission (Sirf Founder ke neeche, row-cols-1) -->
+                            <div class="founder-only-vm row row-cols-1 g-3">
+                                <div class="col">
+                                    <div class="p-4 founder-vm-card">
+                                        <div class="d-flex align-items-center gap-2 mb-2">
+                                            <span class="material-symbols-outlined founder-vm-icon">visibility</span>
+                                            <h4 class="plus-jakarta-sans-700 mb-0 founder-vm-title">Vision</h4>
+                                        </div>
+                                        <p class="inter-400 small mb-0 founder-vm-text">
+                                            An equitable, interoperable digital health ecosystem across Pakistan where every
+                                            district clinic connects seamlessly to specialist care.
                                         </p>
                                     </div>
                                 </div>
                     
-                                <!-- Bio Description -->
-                                <p class="inter-400 small text-sm-start text-center mb-4 leader-bio-text">
-                                    Pioneered Pakistan’s first decentralized teleradiology reading network connecting over 40 rural district
-                                    headquarters. Former chair of digital imaging standardization protocols under the national accreditation
-                                    commission.
-                                </p>
-                            </div>
-                    
-                            <div class="d-flex align-items-center justify-content-between pt-3">
-                                <div class="d-flex gap-2">
-                                    <span class="leader-tag-badge plus-jakarta-sans-700">Teleradiology</span>
-                                    <span class="leader-tag-badge plus-jakarta-sans-700">HL7 FHIR</span>
+                                <div class="col">
+                                    <div class="p-4 founder-vm-card">
+                                        <div class="d-flex align-items-center gap-2 mb-2">
+                                            <span class="material-symbols-outlined founder-vm-icon">flag</span>
+                                            <h4 class="plus-jakarta-sans-700 mb-0 founder-vm-title">Mission</h4>
+                                        </div>
+                                        <p class="inter-400 small mb-0 founder-vm-text">
+                                            Unite clinicians, engineers, and policymakers to deploy open standards, validated
+                                            clinical AI, and sustainable hospital pilots.
+                                        </p>
+                                    </div>
                                 </div>
-                                <button
-                                    class="btn btn-light rounded-circle d-flex align-items-center justify-content-center text-secondary share-btn shadow-sm"
-                                    style="width: 38px; height: 38px;">
-                                    <i class="fa-solid fa-share-nodes fs-6"></i>
-                                </button>                      
                             </div>
-                        </div>              
+                        </div>
                     </div>
 
                     <!-- Leader Card 2: Ayesha Siddiqui -->
-                    <div class="col leader-item" data-category="executive policy committees">
+                    <div class="col leader-item" data-category="executive_members all_members coordinators partners working_committees">
                         <div class="p-4 h-100 leader-card d-flex flex-column justify-content-between">
                             <div>
                                 <!-- Top Content: Stacked on mobile, Side-by-side from SM breakpoint onwards -->
@@ -332,7 +351,7 @@
                                     <!-- Titles & Name -->
                                     <div class="flex-grow-1">
                                         <span class="badge px-2.5 py-1 rounded-pill inter-600 mb-1"
-                                            style="background-color: #e2f4ea; color: #00873d; font-size: 11px;">Co-Founder & Head of
+                                            style="background-color: #e2f4ea; color: #00873d; font-size: 11px;">Co-Founder &amp; Head of
                                             Innovation</span>
                                         <h3 class="plus-jakarta-sans-600 mb-1 text-dark leader-name">Ayesha Siddiqui</h3>
                                         <p class="plus-jakarta-sans-600 small mb-1 leader-role" style="color: rgba(24, 138, 206, 1)">
@@ -363,7 +382,7 @@
                                     <span class="leader-tag-badge plus-jakarta-sans-700">Public Health Tech</span>
                                     <span class="leader-tag-badge plus-jakarta-sans-700">Health Policy</span>
                                 </div>
-                                <button
+                                <button type="button"
                                     class="btn btn-light rounded-circle d-flex align-items-center justify-content-center text-secondary share-btn shadow-sm"
                                     style="width: 38px; height: 38px;">
                                     <i class="fa-solid fa-share-nodes fs-6"></i>
@@ -373,7 +392,7 @@
                     </div>
 
                     <!-- Leader Card 3: Engr. Bilal Raza -->
-                    <div class="col leader-item" data-category="technology committees">
+                    <div class="col leader-item" data-category="executive_members all_members coordinators working_committees">
                         <div class="p-4 h-100 leader-card d-flex flex-column justify-content-between">
                             <div>
                                 <!-- Top Content: Stacked on mobile, Side-by-side from SM breakpoint onwards -->
@@ -423,7 +442,7 @@
                                     <span class="leader-tag-badge plus-jakarta-sans-700">Edge Computing</span>
                                     <span class="leader-tag-badge plus-jakarta-sans-700">Clinical AI</span>
                                 </div>
-                                <button
+                                <button type="button"
                                     class="btn btn-light rounded-circle d-flex align-items-center justify-content-center text-secondary share-btn shadow-sm"
                                     style="width: 38px; height: 38px;">
                                     <i class="fa-solid fa-share-nodes fs-6"></i>
@@ -433,7 +452,7 @@
                     </div>
 
                     <!-- Leader Card 4: Dr. Zainab Haroon -->
-                    <div class="col leader-item" data-category="committees policy">
+                    <div class="col leader-item" data-category="executive_members all_members coordinators partners working_committees">
                         <div class="p-4 h-100 leader-card d-flex flex-column justify-content-between">
                             <div>
                                 <!-- Top Content: Stacked on mobile, Side-by-side from SM breakpoint onwards -->
@@ -483,7 +502,7 @@
                                     <span class="leader-tag-badge plus-jakarta-sans-700">EHR Harmonization</span>
                                     <span class="leader-tag-badge plus-jakarta-sans-700">Clinical Trials</span>
                                 </div>
-                                <button
+                                <button type="button"
                                     class="btn btn-light rounded-circle d-flex align-items-center justify-content-center text-secondary share-btn shadow-sm"
                                     style="width: 38px; height: 38px;">
                                     <i class="fa-solid fa-share-nodes fs-6"></i>
@@ -491,6 +510,8 @@
                             </div>
                         </div>
                     </div>
+
+
 
                 </div>
             </div>

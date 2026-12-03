@@ -1384,6 +1384,56 @@
   flex: 0 0 auto !important;
 }
 
+/* Founders tab par grid single column rahe */
+.leadership-and-executive-section[data-active-filter="founders"] #leadershipGrid > .col.founder-full-col {
+  flex: 0 0 100% !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+/* Founder Vision & Mission row hamesha 1 column (row-cols-1) */
+.founder-only-vm > .col {
+  flex: 0 0 100% !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+/* Vision & Mission Card Styling */
+.founder-vm-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.85);
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.founder-vm-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 176, 80, 0.35);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+}
+
+.founder-vm-icon {
+  font-size: 18px;
+  color: #00b050;
+}
+
+.founder-vm-title {
+  font-size: 0.95rem;
+  color: #191c1e;
+}
+
+.founder-vm-text {
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: rgba(69, 70, 77, 1);
+}
+
+/* Jab Founders tab active na ho to Vision/Mission hide rahe */
+.leadership-and-executive-section:not([data-active-filter="founders"]) .founder-only-vm {
+  display: none !important;
+}
+
 /* Card Container Styling */
 .leader-card {
   transition: transform 0.3s ease, box-shadow 0.3s ease;

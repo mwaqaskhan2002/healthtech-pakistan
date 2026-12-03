@@ -77,47 +77,106 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // About Page Progress Bar JS
+
+
+
+// About Page Progress Bar JS
+// Leadership & Executive Filter JS (Clean & Race-Free)
 document.addEventListener("DOMContentLoaded", function () {
+  const leadershipSection = document.querySelector(
+    ".leadership-and-executive-section",
+  );
+  const leadershipGrid = document.getElementById("leadershipGrid");
   const filterButtons = document.querySelectorAll(
     ".custom-leadership-pills .nav-link",
   );
-  const leaderItems = document.querySelectorAll(".leader-item");
+  const leaderItems = document.querySelectorAll(
+    "#leadershipGrid .leader-item",
+  );
+
+  if (!filterButtons.length || !leaderItems.length) return;
+
+  function applyLeadershipFilter(targetCategory) {
+    if (leadershipSection) {
+      leadershipSection.setAttribute("data-active-filter", targetCategory);
+    }
+
+    if (leadershipGrid) {
+      if (targetCategory === "founders") {
+        leadershipGrid.classList.remove("row-cols-lg-2");
+        leadershipGrid.classList.add("row-cols-1");
+      } else {
+        leadershipGrid.classList.add("row-cols-1", "row-cols-lg-2");
+      }
+    }
+
+    leaderItems.forEach((item) => {
+      if (item._hideTimer) {
+        clearTimeout(item._hideTimer);
+        item._hideTimer = null;
+      }
+      if (item._showTimer) {
+        clearTimeout(item._showTimer);
+        item._showTimer = null;
+      }
+
+      const rawCategories = (item.getAttribute("data-category") || "")
+        .trim()
+        .toLowerCase();
+      const categories = rawCategories.split(/\s+/).filter(Boolean);
+
+      let isMatch = false;
+      if (targetCategory === "all" || targetCategory === "all_members") {
+        isMatch = true;
+      } else {
+        isMatch = categories.includes(targetCategory.toLowerCase());
+      }
+
+      if (isMatch) {
+        item.style.display = "block";
+        item.style.transition = "opacity 0.22s ease, transform 0.22s ease";
+        item._showTimer = setTimeout(() => {
+          item.style.opacity = "1";
+          item.style.transform = "scale(1)";
+        }, 20);
+      } else {
+        item.style.transition = "opacity 0.15s ease, transform 0.15s ease";
+        item.style.opacity = "0";
+        item.style.transform = "scale(0.96)";
+        item._hideTimer = setTimeout(() => {
+          item.style.display = "none";
+        }, 160);
+      }
+    });
+  }
 
   filterButtons.forEach((button) => {
-    button.addEventListener("click", function () {
-      // Active class shift karein
+    button.addEventListener("click", function (e) {
+      e.preventDefault();
+
       filterButtons.forEach((btn) =>
         btn.classList.remove("active", "shadow-sm"),
       );
       this.classList.add("active", "shadow-sm");
 
       const targetCategory = this.getAttribute("data-filter");
-
-      // Cards ko filter karein
-      leaderItems.items = leaderItems.forEach((item) => {
-        const itemCategories = item.getAttribute("data-category");
-
-        if (
-          targetCategory === "all" ||
-          itemCategories.includes(targetCategory)
-        ) {
-          item.style.display = "block";
-          setTimeout(() => {
-            item.style.opacity = "1";
-            item.style.transform = "scale(1)";
-          }, 50);
-        } else {
-          item.style.opacity = "0";
-          item.style.transform = "scale(0.95)";
-          setTimeout(() => {
-            item.style.display = "none";
-          }, 200); // Transition matching time
-        }
-      });
+      applyLeadershipFilter(targetCategory);
     });
   });
+
+  // Page load par hamesha default active tab (Founders) apply karein
+  const activeBtn =
+    document.querySelector(".custom-leadership-pills .nav-link.active") ||
+    filterButtons[0];
+  const initialFilter = activeBtn
+    ? activeBtn.getAttribute("data-filter")
+    : "founders";
+  applyLeadershipFilter(initialFilter);
 });
 
+
+
+// Tier Cards Filter JS
 document.addEventListener("DOMContentLoaded", function () {
   const filterButtons = document.querySelectorAll(".tier-tab-btn");
   const tierCards = document.querySelectorAll(".tier-cards-container > .col");
