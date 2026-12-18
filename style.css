@@ -2064,7 +2064,7 @@ html {
   display: inline-block;
   background-color: rgba(0, 108, 73, 1);
   color: #fff;
-  font-size: 10px;
+  font-size: 10px !important;
   /* line-height: 1.25; */
   letter-spacing: 0.55px;
   text-align: center;
