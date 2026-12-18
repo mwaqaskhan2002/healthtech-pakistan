@@ -156,8 +156,10 @@ document.addEventListener("DOMContentLoaded", function () {
       const categories = rawCategories.split(/\s+/).filter(Boolean);
 
       let isMatch = false;
-      if (targetCategory === "all" || targetCategory === "all_members") {
+      if (targetCategory === "all") {
         isMatch = true;
+      } else if (targetCategory === "all_members") {
+        isMatch = !categories.includes("founders");
       } else {
         isMatch = categories.includes(targetCategory.toLowerCase());
       }
