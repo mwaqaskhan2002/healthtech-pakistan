@@ -812,7 +812,7 @@ html {
 
 .origin-feature-card:hover {
   background-color: #e2ebf4;
-  transform: translateY(-2px);
+  /* transform: translateY(-2px); */
 }
 
 .origin-feature-card h6 {
